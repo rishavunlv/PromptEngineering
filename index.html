@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salesforce Prompt Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Salesforce · Screen Flow Prompt Builder</p>
+        <h1>Turn a rough flow idea into a reusable prompt.</h1>
+        <p class="hero-copy">
+          Capture the essentials from a Salesforce developer and generate a structured prompt
+          for Flow XML, validation rules, and deployment-ready instructions.
+        </p>
+      </div>
+      <div class="hero-card">
+        <p class="hero-card-label">What this page does</p>
+        <ul>
+          <li>Collects flow requirements in one place</li>
+          <li>Generates a polished prompt template</li>
+          <li>Lets you copy the result instantly</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <form id="promptForm" class="panel form-panel">
+        <div class="panel-header">
+          <h2>Build the prompt</h2>
+          <p>Fill in the details below and generate the final prompt on the right.</p>
+        </div>
+
+        <div class="grid two-up">
+          <label>
+            <span>Flow Type</span>
+            <input id="flowType" type="text" placeholder="Example: Screen Flow for onboarding" />
+          </label>
+
+          <label>
+            <span>Number of Screens</span>
+            <input id="screenCount" type="number" min="1" step="1" placeholder="3" />
+          </label>
+        </div>
+
+        <label>
+          <span>Desired Action</span>
+          <textarea id="desiredAction" rows="4" placeholder="Describe what the flow should do, step by step."></textarea>
+        </label>
+
+        <label>
+          <span>Constraints / Error Handling</span>
+          <textarea id="constraints" rows="4" placeholder="List validation rules, edge cases, required checks, and fallback behavior."></textarea>
+        </label>
+
+        <div class="grid two-up">
+          <label>
+            <span>Object to Save Output To</span>
+            <input id="targetObject" type="text" placeholder="Example: Case, Lead, Custom_Object__c" />
+          </label>
+
+          <label>
+            <span>Reference / Output Style</span>
+            <input id="outputStyle" type="text" placeholder="Example: Flow XML, metadata API, JSON" />
+          </label>
+        </div>
+
+        <label>
+          <span>Fields to Store User Output In</span>
+          <textarea id="outputFields" rows="5" placeholder="Example: First_Name__c, Email__c, Issue_Description__c"></textarea>
+        </label>
+
+        <label>
+          <span>Optional Notes</span>
+          <textarea id="notes" rows="3" placeholder="Anything else the generator should know."></textarea>
+        </label>
+
+        <div class="button-row">
+          <button type="button" id="generateBtn" class="primary">Generate prompt</button>
+          <button type="button" id="copyBtn" class="secondary">Copy prompt</button>
+          <button type="button" id="exampleBtn" class="ghost">Load example</button>
+          <button type="button" id="clearBtn" class="ghost">Clear</button>
+        </div>
+      </form>
+
+      <aside class="panel output-panel">
+        <div class="panel-header output-header">
+          <div>
+            <h2>Prompt preview</h2>
+            <p>This is the text you can paste into ChatGPT or any other model.</p>
+          </div>
+          <span id="statusBadge" class="badge">Ready</span>
+        </div>
+
+        <textarea id="promptOutput" readonly spellcheck="false"></textarea>
+
+        <div class="tips">
+          <h3>Best use</h3>
+          <p>
+            Keep the prompt specific, structured, and focused on the output contract. The more
+            exact the flow metadata rules are, the more reliable the generated XML will be.
+          </p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <template id="promptTemplate">
+You are a senior Salesforce developer specializing in Screen Flows and Metadata API output.
+
+Task:
+Create a {flowType} using Salesforce Flow best practices.
+
+Requirements:
+- Flow type: {flowType}
+- Number of screens: {screenCount}
+- Desired action: {desiredAction}
+- Constraints / error handling: {constraints}
+- Output storage object: {targetObject}
+- Output fields: {outputFields}
+
+Output format:
+{outputStyle}
+
+Instructions:
+- Ask only for what is required to build the flow correctly.
+- Preserve the requested structure and naming conventions.
+- Include error handling and validation paths where needed.
+- Make sure the result is deployment-friendly and consistent.
+- If any detail is ambiguous, make the safest reasonable assumption and state it clearly in the prompt.
+
+Additional notes:
+{notes}
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
